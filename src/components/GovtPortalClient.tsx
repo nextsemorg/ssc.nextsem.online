@@ -70,7 +70,7 @@ const TYPE_META: Record<ResourceType, { label: string; icon: React.ReactNode }> 
   notes: { label: "Books & Notes", icon: <BookOpen className="w-4 h-4" /> },
 };
 
-const CATEGORIES = ["All", "UPSC", "SSC", "Banking", "Railway", "State PCS", "Teaching"] as const;
+const CATEGORIES = ["All", "SSC CGL", "SSC CHSL", "SSC MTS", "SSC GD", "SSC CPO", "SSC Steno"] as const;
 
 export default function GovtPortalClient() {
   const [theme, setTheme] = useState<ThemeMode>("dark");
@@ -193,10 +193,10 @@ export default function GovtPortalClient() {
             </div>
             <div>
               <h1 className="text-lg sm:text-xl font-black leading-tight">
-                Govt Exams Hub
+                SSC Exams Hub
               </h1>
               <p className="text-xs font-semibold" style={{ color: "var(--g-muted)" }}>
-                Syllabus • Advertisements • PYQs • NextSem Academy
+                ssc.nextsem.online • Syllabus • Notifications • PYQs
               </p>
             </div>
           </div>
@@ -267,11 +267,11 @@ export default function GovtPortalClient() {
         >
           <div className="space-y-1">
             <div className="text-xs font-mono font-black uppercase" style={{ color: "var(--g-accent)" }}>
-              Lightweight Git + Google Drive Workflow (Rule #9)
+              PDF Storage: nextsem.ca@gmail.com Google Drive (Rule #9)
             </div>
             <p className="text-sm sm:text-base font-bold">
-              PDFs (Syllabus, Notifications, PYQs) ko Google Drive mein upload karein (`Anyone with link → Viewer`), phir{" "}
-              <strong>+ Add PDF Link</strong> se yahan jodein — ya `src/data/govtExamsData.ts` mein commit karein.
+              SSC CGL, CHSL, MTS, GD, CPO ke Syllabus, Notifications aur PYQ PDFs ko **`nextsem.ca@gmail.com`** Google Drive par upload karein (`Anyone with link → Viewer`), phir{" "}
+              <strong>+ Add PDF Link</strong> se yahan jodein!
             </p>
           </div>
           {customItems.length > 0 && (

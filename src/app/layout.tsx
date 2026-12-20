@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Govt Exams Hub | Syllabus, Advertisements & PYQs — NextSem Academy",
+  title: "SSC Exams Hub (ssc.nextsem.online) | Syllabus, Notifications & PYQs — NextSem Academy",
   description:
-    "Centralized repository for Government Job Exams (UPSC, SSC, IBPS, Railway, UPPSC, CTET): Official Syllabus, Notifications/Advertisements, and Previous Year Question Papers.",
+    "SSC CGL, CHSL, MTS, GD, CPO & Stenographer: Official Syllabus, Advertisements/Notifications, Previous Year Question Papers & Daily Timetable.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
