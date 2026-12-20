@@ -1,0 +1,7 @@
+node_modules/
+.next/
+out/
+.env*
+*.pdf
+!public/sample-placeholder.txt
+.DS_Store
