@@ -230,6 +230,18 @@ export default function GovtPortalClient() {
               ))}
             </div>
 
+            <Link
+              href="/timetable"
+              className="min-h-[44px] px-3.5 py-2 rounded-xl border font-bold text-sm inline-flex items-center gap-2"
+              style={{
+                backgroundColor: "var(--g-card-alt)",
+                borderColor: "var(--g-border)",
+                color: "var(--g-text)",
+              }}
+            >
+              <span>Daily Timetable</span>
+            </Link>
+
             <button
               type="button"
               onClick={() => setShowAddModal(true)}
