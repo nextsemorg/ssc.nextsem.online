@@ -267,10 +267,10 @@ export default function GovtPortalClient() {
         >
           <div className="space-y-1">
             <div className="text-xs font-mono font-black uppercase" style={{ color: "var(--g-accent)" }}>
-              PDF Storage: nextsem.ca@gmail.com Google Drive (Rule #9)
+              PDF Storage: nextsem.ssc@gmail.com Google Drive (Rule #9)
             </div>
             <p className="text-sm sm:text-base font-bold">
-              SSC CGL, CHSL, MTS, GD, CPO ke Syllabus, Notifications aur PYQ PDFs ko **`nextsem.ca@gmail.com`** Google Drive par upload karein (`Anyone with link → Viewer`), phir{" "}
+              SSC CGL, CHSL, MTS, GD, CPO ke Syllabus, Notifications aur PYQ PDFs ko **`nextsem.ssc@gmail.com`** Google Drive (`SSC_by_NextSem`) par upload karein (`Anyone with link → Viewer`), phir{" "}
               <strong>+ Add PDF Link</strong> se yahan jodein!
             </p>
           </div>
