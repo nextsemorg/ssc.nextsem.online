@@ -716,31 +716,81 @@ export default function GovtPortalClient({
           </section>
         ) : isChslQuants ? (
           <section
-            className="rounded-2xl border p-4 sm:p-6 space-y-4"
+            className="rounded-2xl border p-4 sm:p-6 space-y-5"
             style={{
               backgroundColor: "var(--g-card)",
               borderColor: "var(--g-accent)",
             }}
           >
-            <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="text-xs font-black uppercase tracking-wider" style={{ color: "var(--g-accent)" }}>
-                  Official SSC CHSL Quantitative Aptitude Syllabus • Tier I &amp; Tier II
+                  Staff Selection Commission (LDC / JSA / DEO) &bull; Official Syllabus
                 </div>
-                <h2 className="text-base sm:text-xl font-black mt-0.5">
-                  Quantitative Aptitude (Quants) — Tier I: 25 Qs (50 Marks) • Tier II: 30 Qs (90 Marks)
+                <h2 className="text-lg sm:text-2xl font-black mt-0.5">
+                  SSC CHSL (10+2) — Official Quantitative Aptitude Syllabus
                 </h2>
               </div>
-              {search && (
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
-                  onClick={() => setSearch("")}
-                  className="px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer"
-                  style={{ borderColor: "var(--g-accent)", color: "var(--g-accent)" }}
+                  onClick={() =>
+                    setPreviewItem({
+                      id: "ssc-chsl-quants-official-syllabus",
+                      examId: "ssc-chsl",
+                      examName: "SSC CHSL (10+2)",
+                      category: "SSC CHSL",
+                      type: "syllabus",
+                      title: "SSC CHSL (10+2) — Official Quantitative Aptitude Syllabus PDF",
+                      yearOrCycle: "Official Tier I & II",
+                      language: "English",
+                      pdfUrl: "https://drive.google.com/file/d/1UxPv_C1MUHqFzbJuqnGS_KQxs4FEEv0b/view",
+                      officialPortalUrl: "https://ssc.gov.in",
+                      notes: "Official SSC CHSL Quants Tier-I & Tier-II Syllabus PDF.",
+                    })
+                  }
+                  className="px-3.5 py-1.5 rounded-xl font-black text-xs cursor-pointer transition hover:opacity-90"
+                  style={{ backgroundColor: "var(--g-accent)", color: "#0b0f17" }}
                 >
-                  Show All Quants PDFs
+                  Preview Syllabus PDF
                 </button>
-              )}
+                {search && (
+                  <button
+                    type="button"
+                    onClick={() => setSearch("")}
+                    className="px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer"
+                    style={{ borderColor: "var(--g-accent)", color: "var(--g-accent)" }}
+                  >
+                    Show All Quants PDFs
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {/* Tier I & Tier II Exam Weightage Cards (Exact PDF match) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div
+                className="rounded-xl border p-3.5 space-y-1"
+                style={{ backgroundColor: "var(--g-accent-soft)", borderColor: "var(--g-accent)" }}
+              >
+                <div className="text-xs font-black uppercase" style={{ color: "var(--g-accent)" }}>
+                  Tier-I (CBT Objective)
+                </div>
+                <div className="text-sm font-bold">
+                  25 Questions &bull; 50 Marks (Negative Marking: 0.50 per wrong answer)
+                </div>
+              </div>
+              <div
+                className="rounded-xl border p-3.5 space-y-1"
+                style={{ backgroundColor: "var(--g-card-alt)", borderColor: "var(--g-border)" }}
+              >
+                <div className="text-xs font-black uppercase" style={{ color: "var(--g-accent)" }}>
+                  Tier-II (Session I — Module I)
+                </div>
+                <div className="text-sm font-bold">
+                  30 Questions &bull; 90 Marks (Includes Statistics &amp; Probability)
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -748,61 +798,94 @@ export default function GovtPortalClient({
                 {
                   unit: "1. Number Systems",
                   key: "Number System",
-                  items: "Computation of Whole Numbers, Decimals & Fractions, Relationship between numbers, Divisibility & Remainder.",
+                  lessonHref: "/quants/lesson-1-number-systems",
+                  items:
+                    "Computation of Whole Numbers, Decimals and Fractions, Relationship between numbers, Divisibility rules, Remainder theorem, HCF & LCM.",
                 },
                 {
-                  unit: "2. Arithmetical Operations",
-                  key: "Time",
-                  items: "Percentages, Ratio & Proportion, Square Roots, Averages, SI & CI, Profit & Loss, Discount, Partnership, Mixture & Alligation, Time & Distance, Time & Work.",
+                  unit: "2. Fundamental Arithmetical Operations",
+                  key: "Arithmetic",
+                  lessonHref: "/quants/lesson-2-fundamental-arithmetic",
+                  items:
+                    "Percentages, Ratio and Proportion, Square roots, Averages, Interest (Simple and Compound), Profit and Loss, Discount, Partnership Business, Mixture and Alligation, Time and Distance, Time and Work.",
                 },
                 {
                   unit: "3. Algebra",
                   key: "Algebra",
-                  items: "Basic algebraic identities of School Algebra, Elementary surds (simple problems), Graphs of Linear Equations.",
+                  lessonHref: "/quants/lesson-3-algebra",
+                  items:
+                    "Basic algebraic identities of School Algebra and Elementary surds (simple problems) and Graphs of Linear Equations.",
                 },
                 {
                   unit: "4. Geometry",
                   key: "Geometry",
-                  items: "Elementary geometric figures & facts: Triangle & centres, Congruence & similarity of triangles, Circle, chords, tangents, angles & common tangents.",
+                  lessonHref: "/quants/lesson-4-geometry",
+                  items:
+                    "Familiarity with elementary geometric figures and facts: Triangle and its various kinds of centres, Congruence and similarity of triangles, Circle and its chords, tangents, angles subtended by chords of a circle, common tangents to two or more circles.",
                 },
                 {
                   unit: "5. Mensuration",
                   key: "Mensuration",
-                  items: "Triangle, Quadrilaterals, Regular Polygons, Circle, Right Prism, Right Circular Cone & Cylinder, Sphere, Hemispheres, Rectangular Parallelepiped, Right Pyramid (triangular/square base).",
+                  lessonHref: "/quants/lesson-5-mensuration",
+                  items:
+                    "Triangle, Quadrilaterals, Regular Polygons, Circle, Right Prism, Right Circular Cone, Right Circular Cylinder, Sphere, Hemispheres, Rectangular Parallelepiped, Regular Right Pyramid with triangular or square Base.",
                 },
                 {
                   unit: "6. Trigonometry",
                   key: "Trigonometry",
-                  items: "Trigonometric ratios, Complementary angles, Height & Distances (simple problems only), Standard Identities (sin²θ + cos²θ = 1, etc.).",
+                  lessonHref: "/quants/lesson-6-trigonometry",
+                  items:
+                    "Trigonometric ratios, Complementary angles, Height and distances (simple problems only), Standard Identities like sin²θ + cos²θ = 1, etc.",
                 },
                 {
-                  unit: "7. Statistical Charts (DI)",
+                  unit: "7. Statistical Charts (Data Interpretation)",
                   key: "Data Interpretation",
-                  items: "Use of Tables and Graphs: Histogram, Frequency Polygon, Bar-diagram, Pie-chart.",
+                  lessonHref: "/quants/lesson-7-statistical-charts",
+                  items:
+                    "Use of Tables and Graphs: Histogram, Frequency polygon, Bar-diagram, Pie-chart.",
                 },
                 {
-                  unit: "8. Tier-II: Statistics & Probability",
-                  key: "Statistics",
-                  items: "Calculation of Mean, Median, Mode, Standard Deviation, Variance & Simple Probability (included in SSC CHSL Tier-II Module I).",
+                  unit: "8. Statistics & Probability (Tier-II)",
+                  key: "Revision",
+                  lessonHref: "/quants/lesson-8-pyq-mock-practice",
+                  items:
+                    "Use of Tables and Graphs, Measures of central tendency: Mean, Median, Mode, Standard Deviation, Variance, and calculation of simple probabilities.",
                 },
               ].map((u) => (
-                <button
+                <div
                   key={u.unit}
-                  type="button"
-                  onClick={() => setSearch(u.key)}
-                  className="text-left rounded-xl border p-3 space-y-1.5 hover:opacity-95 cursor-pointer transition"
+                  className="rounded-xl border p-3.5 flex flex-col justify-between gap-3 transition"
                   style={{
                     backgroundColor: "var(--g-card-alt)",
                     borderColor: "var(--g-border)",
                   }}
                 >
-                  <div className="font-black text-xs" style={{ color: "var(--g-accent)" }}>
-                    {u.unit}
+                  <div className="space-y-1.5">
+                    <div className="font-black text-xs" style={{ color: "var(--g-accent)" }}>
+                      {u.unit}
+                    </div>
+                    <p className="text-[11px] leading-relaxed" style={{ color: "var(--g-muted)" }}>
+                      {u.items}
+                    </p>
                   </div>
-                  <p className="text-[11px] leading-relaxed" style={{ color: "var(--g-muted)" }}>
-                    {u.items}
-                  </p>
-                </button>
+                  <div className="flex items-center justify-between gap-2 pt-2 border-t" style={{ borderColor: "var(--g-border)" }}>
+                    <button
+                      type="button"
+                      onClick={() => setSearch(u.key)}
+                      className="text-[11px] font-bold hover:underline cursor-pointer"
+                      style={{ color: "var(--g-muted)" }}
+                    >
+                      Filter PDFs
+                    </button>
+                    <Link
+                      href={u.lessonHref}
+                      className="text-[11px] font-black hover:underline"
+                      style={{ color: "var(--g-accent)" }}
+                    >
+                      Open Lesson →
+                    </Link>
+                  </div>
+                </div>
               ))}
             </div>
           </section>

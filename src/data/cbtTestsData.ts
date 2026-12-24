@@ -1,0 +1,290 @@
+export type CbtSubjectId = "quants" | "reasoning" | "english" | "ga";
+
+export interface CbtQuestion {
+  id: number;
+  q: string;
+  options: string[];
+  answerIndex: number;
+  examMeta: string;
+  source: string;
+  quickTrick: string;
+  detailedAnswer: string;
+}
+
+export interface CbtSubjectTest {
+  id: CbtSubjectId;
+  title: string;
+  examLabel: string;
+  shiftLabel: string;
+  durationMinutes: number;
+  posMarks: number;
+  negMarks: number;
+  questions: CbtQuestion[];
+}
+
+export const CBT_SUBJECT_TESTS: CbtSubjectTest[] = [
+  {
+    id: "quants",
+    title: "Quantitative Aptitude",
+    examLabel: "SSC CHSL Tier-I • Subject-Wise PYQ CBT",
+    shiftLabel: "CHSL & CGL 2023 Official Shift PYQs",
+    durationMinutes: 15,
+    posMarks: 2,
+    negMarks: 0.5,
+    questions: [
+      {
+        id: 1,
+        q: "A number when divided by $56$ leaves a remainder of $29$. What remainder will it leave when divided by $8$?",
+        options: ["$3$", "$4$", "$5$", "$7$"],
+        answerIndex: 2,
+        examMeta: "SSC CHSL Tier-I • 09 Mar 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Since $8$ divides $56$, divide $29$ by $8$: $29 = 8 \\times 3 + 5 \\implies \\text{Remainder} = 5$.",
+        detailedAnswer: "Let $N = 56q + 29 = 8(7q) + 8(3) + 5 = 8(7q + 3) + 5$. Hence remainder is $5$.",
+      },
+      {
+        id: 2,
+        q: "If $x + \\frac{1}{x} = 5$, find the value of $x^2 + \\frac{1}{x^2}$.",
+        options: ["$25$", "$23$", "$27$", "$21$"],
+        answerIndex: 1,
+        examMeta: "SSC CHSL Tier-I • 02 Aug 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Use $k^2 - 2 = 5^2 - 2 = 23$.",
+        detailedAnswer: "Squaring both sides: $(x + \\frac{1}{x})^2 = 25 \\implies x^2 + \\frac{1}{x^2} + 2 = 25 \\implies x^2 + \\frac{1}{x^2} = 23$.",
+      },
+      {
+        id: 3,
+        q: "If the 6-digit number $479x25$ is completely divisible by $11$, find the digit $x$.",
+        options: ["$2$", "$3$", "$4$", "$5$"],
+        answerIndex: 1,
+        examMeta: "SSC CGL Tier-I • 14 Jul 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Odd sum $= 5 + x + 7 = 12 + x$; Even sum $= 2 + 9 + 4 = 15 \\implies 12 + x = 15 \\implies x = 3$.",
+        detailedAnswer: "Difference of alternating digit sums $|(12 + x) - 15| = |x - 3| = 0 \\implies x = 3$.",
+      },
+      {
+        id: 4,
+        q: "The HCF and LCM of two numbers are $12$ and $336$ respectively. If one number is $84$, find the other number.",
+        options: ["$36$", "$42$", "$48$", "$56$"],
+        answerIndex: 2,
+        examMeta: "SSC GD Constable • 24 Jan 2023 (Shift 3)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "$\\frac{12 \\times 336}{84} = \\frac{336}{7} = 48$.",
+        detailedAnswer: "Using $\\text{HCF} \\times \\text{LCM} = a \\times b$: $12 \\times 336 = 84 \\times b \\implies b = 48$.",
+      },
+      {
+        id: 5,
+        q: "The price of sugar rises by $25\\%$. By what percentage must a household reduce consumption so expenditure stays the same?",
+        options: ["$15\\%$", "$20\\%$", "$25\\%$", "$30\\%$"],
+        answerIndex: 1,
+        examMeta: "SSC CHSL Tier-I • 02 Aug 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "$\\frac{25}{125} \\times 100 = 20\\%$.",
+        detailedAnswer: "Price ratio $4 : 5 \\implies$ Consumption ratio $5 : 4 \\implies \\text{Reduction} = \\frac{1}{5} \\times 100 = 20\\%$.",
+      },
+      {
+        id: 6,
+        q: "In $\\triangle ABC$, $\\angle A = 70^\\circ$ and $I$ is the incentre. Find $\\angle BIC$.",
+        options: ["$115^\\circ$", "$120^\\circ$", "$125^\\circ$", "$135^\\circ$"],
+        answerIndex: 2,
+        examMeta: "SSC CHSL Tier-I • 03 Aug 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "$90^\\circ + \\frac{\\angle A}{2} = 90^\\circ + 35^\\circ = 125^\\circ$.",
+        detailedAnswer: "Incentre angle $\\angle BIC = 90^\\circ + \\frac{70^\\circ}{2} = 90^\\circ + 35^\\circ = 125^\\circ$.",
+      },
+      {
+        id: 7,
+        q: "If $\\sec\\theta + \\tan\\theta = 3$, find $\\sec\\theta - \\tan\\theta$.",
+        options: ["$3$", "$\\frac{1}{3}$", "$\\frac{2}{3}$", "$\\frac{1}{9}$"],
+        answerIndex: 1,
+        examMeta: "SSC CGL Tier-I • 17 Jul 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Reciprocal of $3 = \\frac{1}{3}$.",
+        detailedAnswer: "Since $\\sec^2\\theta - \\tan^2\\theta = 1$, $(\\sec\\theta + \\tan\\theta)(\\sec\\theta - \\tan\\theta) = 1 \\implies \\sec\\theta - \\tan\\theta = \\frac{1}{3}$.",
+      },
+      {
+        id: 8,
+        q: "In a pie chart, the Education sector is $15\\%$. Find its central angle.",
+        options: ["$36^\\circ$", "$45^\\circ$", "$54^\\circ$", "$60^\\circ$"],
+        answerIndex: 2,
+        examMeta: "SSC CHSL Tier-I • 08 Aug 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "$1\\% = 3.6^\\circ \\implies 15 \\times 3.6^\\circ = 54^\\circ$.",
+        detailedAnswer: "Central angle $= \\frac{15}{100} \\times 360^\\circ = 54^\\circ$.",
+      },
+    ],
+  },
+  {
+    id: "reasoning",
+    title: "General Intelligence & Reasoning",
+    examLabel: "SSC CHSL Tier-I • Subject-Wise PYQ CBT",
+    shiftLabel: "CHSL & CGL 2023–25 Shift-1 Pattern PYQs",
+    durationMinutes: 15,
+    posMarks: 2,
+    negMarks: 0.5,
+    questions: [
+      {
+        id: 1,
+        q: "Select the related word: Weight : Pounds :: Height : ?",
+        options: ["Dozen", "Metres", "High", "Kilograms"],
+        answerIndex: 1,
+        examMeta: "SSC CGL Tier-I • 14 Jul 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Pounds is a unit of Weight; Metres is a unit of Height.",
+        detailedAnswer: "Weight is measured in Pounds, similarly Height is measured in Metres.",
+      },
+      {
+        id: 2,
+        q: "Find the missing number in the series: $7, 13, 25, 49, 97, ?$",
+        options: ["$191$", "$193$", "$195$", "$197$"],
+        answerIndex: 1,
+        examMeta: "SSC CHSL Tier-I • 02 Aug 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Pattern $\\times 2 - 1$: $97 \\times 2 - 1 = 193$.",
+        detailedAnswer: "$7\\times2-1=13$, $13\\times2-1=25$, $25\\times2-1=49$, $49\\times2-1=97$, $97\\times2-1=193$.",
+      },
+      {
+        id: 3,
+        q: "If 'CLOCK' is coded as 'KCOLC', how is 'STEPS' coded in that language?",
+        options: ["SPETS", "PSTES", "SPEST", "SETPS"],
+        answerIndex: 0,
+        examMeta: "SSC CHSL Tier-I • 09 Mar 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Simple letter reversal: STEPS reversed = SPETS.",
+        detailedAnswer: "Each letter is written in reverse order from right to left: S-T-E-P-S $\\rightarrow$ S-P-E-T-S.",
+      },
+      {
+        id: 4,
+        q: "Select the odd number pair out: $(4, 64)$, $(5, 125)$, $(6, 216)$, $(7, 340)$.",
+        options: ["$(4, 64)$", "$(5, 125)$", "$(6, 216)$", "$(7, 340)$"],
+        answerIndex: 3,
+        examMeta: "SSC CGL Tier-I • 17 Jul 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "$4^3=64, 5^3=125, 6^3=216$, but $7^3=343 \\neq 340$.",
+        detailedAnswer: "The second number is the cube of the first number except in $(7, 340)$ where $7^3 = 343$.",
+      },
+      {
+        id: 5,
+        q: "Pointing to a man, Priya said, 'His mother is the only daughter of my mother.' How is Priya related to that man?",
+        options: ["Sister", "Mother", "Aunt", "Grandmother"],
+        answerIndex: 1,
+        examMeta: "SSC CHSL Tier-I • 10 Mar 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Only daughter of Priya's mother = Priya herself $\\implies$ Mother.",
+        detailedAnswer: "'Only daughter of my mother' refers to Priya herself, so Priya is the man's mother.",
+      },
+    ],
+  },
+  {
+    id: "english",
+    title: "English Comprehension",
+    examLabel: "SSC CHSL Tier-I • Subject-Wise PYQ CBT",
+    shiftLabel: "CHSL & CGL Official Shift PYQs",
+    durationMinutes: 15,
+    posMarks: 2,
+    negMarks: 0.5,
+    questions: [
+      {
+        id: 1,
+        q: "Select the most appropriate SYNONYM of the word: **ABUNDANT**",
+        options: ["Scarce", "Plentiful", "Brief", "Tiny"],
+        answerIndex: 1,
+        examMeta: "SSC CHSL Tier-I • 04 Aug 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Abundant = in large quantities = Plentiful.",
+        detailedAnswer: "'Abundant' means existing in large quantities; 'Plentiful' is its exact synonym.",
+      },
+      {
+        id: 2,
+        q: "Select the correct meaning of the idiom: **'Bite the bullet'**",
+        options: [
+          "To eat quickly",
+          "To face a difficult situation with courage",
+          "To start an argument",
+          "To run away from trouble",
+        ],
+        answerIndex: 1,
+        examMeta: "SSC CGL Tier-I • 18 Jul 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Bite the bullet = endure pain/difficulty bravely.",
+        detailedAnswer: "'Bite the bullet' means to decide to do something difficult or unpleasant that one has been putting off.",
+      },
+      {
+        id: 3,
+        q: "Choose the correctly spelt word:",
+        options: ["Accomodate", "Acommodate", "Accommodate", "Accommadate"],
+        answerIndex: 2,
+        examMeta: "SSC CHSL Tier-I • 15 Mar 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Double C, Double M: A-cc-o-mm-odate.",
+        detailedAnswer: "The correct spelling is 'Accommodate' (two c's and two m's).",
+      },
+      {
+        id: 4,
+        q: "One-word substitution: A person who loves mankind",
+        options: ["Misanthrope", "Philanthropist", "Optimist", "Altruist"],
+        answerIndex: 1,
+        examMeta: "SSC MTS • 08 May 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Phil (love) + anthrop (mankind) = Philanthropist.",
+        detailedAnswer: "A Philanthropist is a person who seeks to promote the welfare of others / loves mankind.",
+      },
+    ],
+  },
+  {
+    id: "ga",
+    title: "General Awareness",
+    examLabel: "SSC CHSL Tier-I • Subject-Wise PYQ CBT",
+    shiftLabel: "CHSL & CGL Official Shift PYQs",
+    durationMinutes: 15,
+    posMarks: 2,
+    negMarks: 0.5,
+    questions: [
+      {
+        id: 1,
+        q: "Who is the Administrative Head of the Indian Audit and Accounts Department?",
+        options: [
+          "Accountant General",
+          "Principal Accountant General",
+          "Director General",
+          "The Comptroller and Auditor General (CAG)",
+        ],
+        answerIndex: 3,
+        examMeta: "SSC CGL Tier-I • 14 Jul 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Article 148: CAG heads the Indian Audit & Accounts Department.",
+        detailedAnswer: "The Comptroller and Auditor General of India (CAG) is the constitutional head of the Indian Audit and Accounts Department.",
+      },
+      {
+        id: 2,
+        q: "Which Article of the Indian Constitution deals with 'Abolition of Untouchability'?",
+        options: ["Article 14", "Article 17", "Article 19", "Article 21"],
+        answerIndex: 1,
+        examMeta: "SSC CHSL Tier-I • 03 Aug 2023 (Shift 1)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Article 17 = Untouchability.",
+        detailedAnswer: "Article 17 of the Constitution of India abolishes 'Untouchability' and forbids its practice in any form.",
+      },
+      {
+        id: 3,
+        q: "Which vitamin is also known as Ascorbic Acid?",
+        options: ["Vitamin A", "Vitamin B12", "Vitamin C", "Vitamin D"],
+        answerIndex: 2,
+        examMeta: "SSC CGL Tier-I • 19 Jul 2023 (Shift 2)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Citrus fruits / Scurvy = Vitamin C (Ascorbic Acid).",
+        detailedAnswer: "Vitamin C is chemically known as Ascorbic Acid; its deficiency causes scurvy.",
+      },
+      {
+        id: 4,
+        q: "The Battle of Plassey was fought in which year?",
+        options: ["1757", "1764", "1761", "1857"],
+        answerIndex: 0,
+        examMeta: "SSC CHSL Tier-I • 14 Mar 2023 (Shift 3)",
+        source: "ssc.gov.in Official Paper",
+        quickTrick: "Plassey = 1757; Buxar = 1764.",
+        detailedAnswer: "The Battle of Plassey was fought on 23 June 1757 between the British East India Company and Siraj-ud-Daulah.",
+      },
+    ],
+  },
+];

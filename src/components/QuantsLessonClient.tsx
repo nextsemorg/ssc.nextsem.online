@@ -402,26 +402,52 @@ export default function QuantsLessonClient({
           className="relative flex flex-wrap items-center justify-between gap-3 border-b pb-4"
           style={{ borderColor: "var(--g-border)" }}
         >
-          <button
-            type="button"
-            onClick={() => setPickerOpen((v) => !v)}
-            className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-black transition cursor-pointer shadow-sm max-w-full min-w-0"
-            style={{
-              borderColor: "var(--g-accent)",
-              backgroundColor: "var(--g-accent-soft)",
-              color: "var(--g-accent)",
-            }}
-          >
-            <NextSemLayersIcon className="w-4 h-4 shrink-0" />
-            <span className="truncate">
-              Quants &bull; L{lesson.id}: {lesson.title}
-            </span>
-            <ChevronDown
-              className={`w-4 h-4 shrink-0 transition-transform ${
-                pickerOpen ? "rotate-180" : ""
-              }`}
-            />
-          </button>
+          <div className="flex flex-wrap items-center gap-2 max-w-full min-w-0">
+            <button
+              type="button"
+              onClick={() => setPickerOpen((v) => !v)}
+              className="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-2xl border text-xs sm:text-sm font-black transition cursor-pointer shadow-sm max-w-full min-w-0"
+              style={{
+                borderColor: "var(--g-accent)",
+                backgroundColor: "var(--g-accent-soft)",
+                color: "var(--g-accent)",
+              }}
+            >
+              <NextSemLayersIcon className="w-4 h-4 shrink-0" />
+              <span className="truncate">
+                Quants &bull; L{lesson.id}: {lesson.title}
+              </span>
+              <ChevronDown
+                className={`w-4 h-4 shrink-0 transition-transform ${
+                  pickerOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            <Link
+              href="/chsl/quants"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-black transition hover:opacity-90 shrink-0"
+              style={{
+                borderColor: "var(--g-border)",
+                backgroundColor: "var(--g-card)",
+                color: "var(--g-text)",
+              }}
+            >
+              <span>Quants Hub</span>
+              <ArrowRight className="w-3.5 h-3.5" style={{ color: "var(--g-accent)" }} />
+            </Link>
+            <Link
+              href="/test?subject=quants"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl border text-xs sm:text-sm font-black transition hover:opacity-90 shrink-0"
+              style={{
+                borderColor: "var(--g-accent)",
+                backgroundColor: "var(--g-accent-soft)",
+                color: "var(--g-accent)",
+              }}
+            >
+              <span>CBT Mock Test →</span>
+            </Link>
+          </div>
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <LessonFocusToggle />

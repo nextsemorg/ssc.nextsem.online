@@ -1,11 +1,13 @@
 import type React from "react";
 
 export type ThemeMode = "light" | "dark" | "coffee";
+export type UiVersion = "v2" | "v1";
 
 export interface UserThemePrefs {
   mode: ThemeMode;
   darkness: number;
   accent: string;
+  uiVersion?: UiVersion;
 }
 
 export const ACCENT_PRESETS: { id: string; label: string; hex: string; lightHex: string }[] = [
@@ -25,6 +27,7 @@ export const DEFAULT_THEME_PREFS: UserThemePrefs = {
   mode: "light",
   darkness: 25,
   accent: "amber",
+  uiVersion: "v2",
 };
 
 function hexToRgba(hex: string, alpha: number): string {
@@ -80,17 +83,17 @@ export function computeUserThemeStyles(prefs: UserThemePrefs): React.CSSProperti
     };
   }
 
-  const bgL = Math.round(22 - d * 20);
-  const cardL = Math.round(27 - d * 22);
-  const altL = Math.round(24 - d * 20);
-  const borderL = Math.round(30 - d * 18);
+  const bgL = Math.round(14 - d * 10);
+  const cardL = Math.round(20 - d * 11);
+  const altL = Math.round(16 - d * 10);
+  const borderL = Math.round(33 - d * 12);
   return {
-    ["--g-bg" as string]: `hsl(228, 42%, ${Math.max(2, bgL)}%)`,
-    ["--g-card" as string]: `hsl(228, 36%, ${Math.max(4, cardL)}%)`,
-    ["--g-card-alt" as string]: `hsl(228, 38%, ${Math.max(3, altL)}%)`,
-    ["--g-border" as string]: `hsl(222, 32%, ${Math.max(10, borderL)}%)`,
+    ["--g-bg" as string]: `hsl(222, 47%, ${Math.max(4, bgL)}%)`,
+    ["--g-card" as string]: `hsl(222, 40%, ${Math.max(7, cardL)}%)`,
+    ["--g-card-alt" as string]: `hsl(222, 44%, ${Math.max(5, altL)}%)`,
+    ["--g-border" as string]: `hsl(220, 32%, ${Math.max(16, borderL)}%)`,
     ["--g-text" as string]: "#f8fafc",
-    ["--g-muted" as string]: "#94a3b8",
+    ["--g-muted" as string]: "#cbd5e1",
     ["--g-accent" as string]: accentHex,
     ["--g-accent-soft" as string]: accentSoft,
   };

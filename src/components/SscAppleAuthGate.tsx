@@ -91,7 +91,10 @@ export default function SscAppleAuthGate({
             </span>
           </Link>
 
-          <nav className="hidden sm:flex items-center gap-4 text-xs font-bold">
+          <nav className="flex flex-wrap items-center gap-3 sm:gap-4 text-xs font-bold order-3 sm:order-2 w-full sm:w-auto justify-center sm:justify-start pt-1 sm:pt-0 border-t sm:border-t-0 border-slate-700/40">
+            <Link href="/cbt" className="hover:underline opacity-85 hover:opacity-100">
+              CBT Mocks
+            </Link>
             <Link href="/exams" className="hover:underline opacity-85 hover:opacity-100">
               SSC Exams
             </Link>
