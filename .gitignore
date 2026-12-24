@@ -5,3 +5,5 @@ out/
 *.pdf
 !public/sample-placeholder.txt
 .DS_Store
+
+.vercel

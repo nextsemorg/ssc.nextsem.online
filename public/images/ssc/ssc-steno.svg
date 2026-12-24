@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bg-steno" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#221738"/>
+    </linearGradient>
+    <radialGradient id="glow-steno" cx="65%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#a855f7" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <pattern id="grid-steno" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg-steno)"/>
+  <rect width="800" height="420" fill="url(#grid-steno)"/>
+  <rect width="800" height="420" fill="url(#glow-steno)"/>
+
+  <!-- NextSem Squircle Emblem -->
+  <g transform="translate(36, 32)">
+    <rect width="48" height="48" rx="13" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="2.5"/>
+    <path d="M13.5 31.5V16.5L22.5 31.5V16.5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34.5 18.75C34.5 17.1 32.7 16.5 30.75 16.5C28.5 16.5 27 17.7 27 19.5C27 23.25 34.5 22.5 34.5 27.3C34.5 29.7 32.7 31.5 30.3 31.5C28.2 31.5 26.7 30.45 26.25 29.25" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Shorthand Notepad & Pen Nib -->
+  <g transform="translate(240, 62)">
+    <rect x="45" y="28" width="230" height="248" rx="20" fill="#0f172a" stroke="#c084fc" stroke-width="2.5"/>
+    <!-- Spiral rings -->
+    <circle cx="85" cy="28" r="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="125" cy="28" r="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="165" cy="28" r="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="205" cy="28" r="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="240" cy="28" r="8" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Shorthand curves -->
+    <path d="M78 96C95 78 122 114 142 96C160 80 185 104 205 88" stroke="#fbbf24" stroke-width="4" stroke-linecap="round"/>
+    <path d="M78 152C102 138 118 166 146 148C174 130 192 160 228 144" stroke="#c084fc" stroke-width="4" stroke-linecap="round"/>
+    <path d="M78 208C105 196 130 222 165 204C190 192 210 212 235 200" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -4,7 +4,42 @@
   color-scheme: dark;
 }
 
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
 body {
   margin: 0;
   font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+}
+
+/* Sleek subtle scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 158, 11, 0.55);
+}
+
+/* Never show horizontal scrollbars on KaTeX display formulas */
+.katex-display {
+  max-width: 100%;
+  overflow-x: visible !important;
+  overflow-y: visible !important;
+  margin: 0.45rem 0 !important;
+  font-size: clamp(0.85rem, 2.2vw, 1.05rem);
+}
+.katex-display > .katex {
+  white-space: normal !important;
+  max-width: 100%;
 }

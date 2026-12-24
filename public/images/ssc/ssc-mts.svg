@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" fill="none">
+  <defs>
+    <linearGradient id="bg-mts" x1="0" y1="0" x2="800" y2="420" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b1224"/>
+      <stop offset="100%" stop-color="#0f292e"/>
+    </linearGradient>
+    <radialGradient id="glow-mts" cx="70%" cy="38%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32"/>
+      <stop offset="60%" stop-color="#f59e0b" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="transparent"/>
+    </radialGradient>
+    <pattern id="grid-mts" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" stroke="#ffffff" stroke-opacity="0.04" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="420" fill="url(#bg-mts)"/>
+  <rect width="800" height="420" fill="url(#grid-mts)"/>
+  <rect width="800" height="420" fill="url(#glow-mts)"/>
+
+  <!-- NextSem Squircle Emblem -->
+  <g transform="translate(36, 32)">
+    <rect width="48" height="48" rx="13" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b" stroke-width="2.5"/>
+    <path d="M13.5 31.5V16.5L22.5 31.5V16.5" stroke="#fbbf24" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M34.5 18.75C34.5 17.1 32.7 16.5 30.75 16.5C28.5 16.5 27 17.7 27 19.5C27 23.25 34.5 22.5 34.5 27.3C34.5 29.7 32.7 31.5 30.3 31.5C28.2 31.5 26.7 30.45 26.25 29.25" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Official Clipboard & Govt Seal -->
+  <g transform="translate(260, 62)">
+    <rect x="40" y="26" width="200" height="256" rx="22" fill="#0f172a" stroke="#10b981" stroke-width="2.5"/>
+    <rect x="95" y="10" width="90" height="32" rx="10" fill="#1e293b" stroke="#fbbf24" stroke-width="2"/>
+    <!-- Check items -->
+    <circle cx="82" cy="96" r="14" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
+    <path d="M76 96L80 100L88 92" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="110" y="90" width="98" height="12" rx="6" fill="#cbd5e1" fill-opacity="0.7"/>
+
+    <circle cx="82" cy="150" r="14" fill="#10b981" fill-opacity="0.22" stroke="#34d399" stroke-width="2"/>
+    <path d="M76 150L80 154L88 146" stroke="#34d399" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="110" y="144" width="84" height="12" rx="6" fill="#cbd5e1" fill-opacity="0.5"/>
+
+    <circle cx="82" cy="204" r="14" fill="#f59e0b" fill-opacity="0.22" stroke="#fbbf24" stroke-width="2"/>
+    <path d="M76 204L80 208L88 200" stroke="#fbbf24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="110" y="198" width="92" height="12" rx="6" fill="#fbbf24" fill-opacity="0.65"/>
+  </g>
+
+  <!-- Havaldar Badge Accent -->
+  <g transform="translate(590, 210)">
+    <circle cx="64" cy="64" r="52" fill="#0f172a" fill-opacity="0.85" stroke="#fbbf24" stroke-width="2.2"/>
+    <polygon points="64,34 72,52 92,54 77,67 81,87 64,77 47,87 51,67 36,54 56,52" fill="#fbbf24" fill-opacity="0.9"/>
+  </g>
+</svg>

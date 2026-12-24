@@ -1,8 +1,8 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, Bell, ExternalLink, Tv, Volume2 } from "lucide-react";
+import { Bell, ExternalLink, Tv, Volume2 } from "lucide-react";
+import SscPageShell from "@/components/SscPageShell";
 
 interface BatchSlot {
   id: string;
@@ -60,7 +60,7 @@ const GOVT_SLOTS: BatchSlot[] = [
     desc: "Two-hour General Studies block covering NCERT foundations, Indian Polity, Economy, and Environment.",
     links: [
       { label: "NCERT Books Portal ↗", url: "https://ncert.nextsem.online" },
-      { label: "Exam Syllabi & PYQs ↗", url: "/" },
+      { label: "Quants Lesson 1 ↗", url: "/" },
     ],
   },
 ];
@@ -97,32 +97,28 @@ export default function GovtTimetablePage() {
   };
 
   return (
-    <main className={`min-h-screen bg-[#0a0f1c] text-slate-100 p-4 sm:p-6 ${tvMode ? "text-lg" : ""}`}>
-      <div className="max-w-5xl mx-auto space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="min-h-[44px] px-3.5 py-2 rounded-xl border border-slate-700 bg-slate-900 font-bold text-sm inline-flex items-center gap-2"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>Govt Hub</span>
-            </Link>
-            <div>
-              <h1 className="text-xl sm:text-2xl font-black">
-                Govt Job &amp; Editorial Daily Timetable
-              </h1>
-              <p className="text-xs sm:text-sm text-slate-400">
-                UPSC • SSC • IBPS • UPPSC • Railway • 08:00 AM Newspaper Editorial
-              </p>
-            </div>
+    <SscPageShell sectionLabel="SSC Hub • Daily Timetable">
+      <div className={`space-y-6 ${tvMode ? "text-lg" : ""}`}>
+        {/* Hero + Controls */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-black tracking-tight">
+              Daily Study Timetable
+            </h1>
+            <p data-ssc-focus-hide className="text-xs sm:text-sm font-semibold mt-1" style={{ color: "var(--g-muted)" }}>
+              UPSC • SSC • IBPS • UPPSC • Railway • 08:00 AM Newspaper Editorial
+            </p>
           </div>
-
           <div className="flex flex-wrap gap-2">
             <button
               type="button"
               onClick={speakReminder}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[42px] px-4 py-2 rounded-xl border font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer"
+              style={{
+                backgroundColor: "var(--g-accent-soft)",
+                borderColor: "var(--g-accent)",
+                color: "var(--g-accent)",
+              }}
             >
               <Volume2 className="w-4 h-4" />
               <span>Speak Live Status</span>
@@ -130,7 +126,12 @@ export default function GovtTimetablePage() {
             <button
               type="button"
               onClick={() => setTvMode((v) => !v)}
-              className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-700 bg-slate-900 font-bold text-sm inline-flex items-center gap-2 cursor-pointer"
+              className="min-h-[42px] px-4 py-2 rounded-xl border font-bold text-xs sm:text-sm inline-flex items-center gap-2 cursor-pointer"
+              style={{
+                backgroundColor: "var(--g-card)",
+                borderColor: "var(--g-border)",
+                color: "var(--g-text)",
+              }}
             >
               <Tv className="w-4 h-4" />
               <span>{tvMode ? "Standard View" : "TV / Kitchen Mode"}</span>
@@ -139,10 +140,16 @@ export default function GovtTimetablePage() {
         </div>
 
         {/* Live Status Banner */}
-        <section className="rounded-2xl border-2 border-emerald-500/40 bg-emerald-500/10 p-5 flex items-center gap-4">
-          <Bell className="w-7 h-7 text-emerald-400 shrink-0" />
+        <section
+          className="rounded-3xl border-2 p-5 flex items-center gap-4"
+          style={{
+            backgroundColor: "var(--g-accent-soft)",
+            borderColor: "var(--g-accent)",
+          }}
+        >
+          <Bell className="w-7 h-7 shrink-0" style={{ color: "var(--g-accent)" }} />
           <div>
-            <div className="text-xs font-mono font-black uppercase text-emerald-400">
+            <div className="text-xs font-mono font-black uppercase" style={{ color: "var(--g-accent)" }}>
               {liveSlot ? "● LIVE BATCH NOW" : nextSlot ? "⏱ UPCOMING GOVT BATCH" : "✓ TODAY'S BATCHES COMPLETE"}
             </div>
             <div className={tvMode ? "text-2xl font-black mt-1" : "text-lg font-black mt-0.5"}>
@@ -162,22 +169,32 @@ export default function GovtTimetablePage() {
             return (
               <article
                 key={slot.id}
-                className={`rounded-2xl border p-5 space-y-3 ${
-                  isLive
-                    ? "border-emerald-400 bg-slate-900/95"
-                    : "border-slate-800 bg-slate-900/60"
-                }`}
+                className="rounded-3xl border p-5 sm:p-6 space-y-3 shadow-lg"
+                style={{
+                  backgroundColor: "var(--g-card)",
+                  borderColor: isLive ? "var(--g-accent)" : "var(--g-border)",
+                }}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="px-3 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-mono text-xs sm:text-sm font-black">
+                  <span
+                    className="px-3 py-1 rounded-lg font-mono text-xs sm:text-sm font-black"
+                    style={{
+                      backgroundColor: "var(--g-accent-soft)",
+                      color: "var(--g-accent)",
+                    }}
+                  >
                     {slot.timeLabel} • {slot.days}
                   </span>
-                  <span className="text-xs font-bold text-slate-400">{slot.category}</span>
+                  <span className="text-xs font-bold" style={{ color: "var(--g-muted)" }}>
+                    {slot.category}
+                  </span>
                 </div>
                 <h2 className={tvMode ? "text-2xl font-black" : "text-lg sm:text-xl font-black"}>
                   {slot.title}
                 </h2>
-                <p className="text-sm text-slate-300">{slot.desc}</p>
+                <p className="text-sm" style={{ color: "var(--g-muted)" }}>
+                  {slot.desc}
+                </p>
                 <div className="flex flex-wrap gap-2 pt-1">
                   {slot.links.map((lk) => (
                     <a
@@ -185,7 +202,12 @@ export default function GovtTimetablePage() {
                       href={lk.url}
                       target={lk.url.startsWith("http") ? "_blank" : undefined}
                       rel={lk.url.startsWith("http") ? "noopener noreferrer" : undefined}
-                      className="min-h-[44px] px-4 py-2 rounded-xl border border-slate-700 bg-slate-950 hover:border-emerald-400 text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                      className="min-h-[42px] px-4 py-2 rounded-xl border text-xs sm:text-sm font-bold inline-flex items-center gap-1.5"
+                      style={{
+                        backgroundColor: "var(--g-card-alt)",
+                        borderColor: "var(--g-border)",
+                        color: "var(--g-text)",
+                      }}
                     >
                       <span>{lk.label}</span>
                       {lk.url.startsWith("http") && <ExternalLink className="w-3.5 h-3.5" />}
@@ -197,6 +219,6 @@ export default function GovtTimetablePage() {
           })}
         </section>
       </div>
-    </main>
+    </SscPageShell>
   );
 }
